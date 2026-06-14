@@ -16,13 +16,18 @@ class tabuleiro:
 		self.__posicoes = [self.__VAZIO] * self.__TAMANHO_TABULEIRO
 
 	def exibir(self):
+		def is_last_cell(casa: int) -> bool: return casa == self.__LARGURA_TABULEIRO-1
+		
 		separador = "+" + "---+"*self.__LARGURA_TABULEIRO
-		print(separador)
+
+		print(separador.replace("-", " "))
 		for i in range(self.__LARGURA_TABULEIRO):
-			linha = "| "
-			for casa in range(self.__LARGURA_TABULEIRO): linha += str(self.__posicoes[casa+self.__LARGURA_TABULEIRO*i])+" | "
+			linha = "  "
+			for casa in range(self.__LARGURA_TABULEIRO):
+				linha+= str(self.__posicoes[casa+self.__LARGURA_TABULEIRO*i]) + (" | " if not is_last_cell(casa) else "")
 			print(linha)
-			print(separador)
+			if is_last_cell(i): print(separador.replace("-", " "))
+			else: print(separador)
 
 	def tentar_jogada(self, posicao: int|str, jogada: str) -> bool:
 		if not self.validar_posicao(posicao):
