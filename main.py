@@ -15,34 +15,41 @@ class tabuleiro:
 	def resetar(self):
 		self.__posicoes = [self.__VAZIO] * self.__TAMANHO_TABULEIRO
 
-	def exibir(self):
-		def is_last_cell(casa: int) -> bool: return casa == self.__LARGURA_TABULEIRO-1
-		
+	def exibir(self):		
 		separador = "+" + "---+"*self.__LARGURA_TABULEIRO
+		separador_sem_hifen = separador.replace("-", " ")
 
-		print(separador.replace("-", " "))
+		print(separador_sem_hifen)
 		for i in range(self.__LARGURA_TABULEIRO):
-			linha = "  "
-			for casa in range(self.__LARGURA_TABULEIRO):
-				linha+= str(self.__posicoes[casa+self.__LARGURA_TABULEIRO*i]) + (" | " if not is_last_cell(casa) else "")
+			linha = " "*2
+
+			for cell in range(self.__LARGURA_TABULEIRO):
+				linha += str(self.__posicoes[cell+self.__LARGURA_TABULEIRO*i]) + (" | " if not self.__is_last_cell(cell) else "")
+			
 			print(linha)
-			if is_last_cell(i): print(separador.replace("-", " "))
+			if self.__is_last_cell(i): print(separador_sem_hifen)
 			else: print(separador)
 
 	def tentar_jogada(self, posicao: int|str, jogada: str) -> bool:
 		if not self.validar_posicao(posicao):
 			print(f"Posição inválida. Deve ser um inteiro de 0 à 8. Recebido {type(posicao)} {posicao}.")
 			return False
+		
 		if not self.validar_simbolo(jogada):
 			print(f"Simbolo da jogada inválido. Esperado {self.__SIMBOLOS_PERMITIDOS[0]} ou {self.__SIMBOLOS_PERMITIDOS[0]}. Recebido {jogada}.")
 			return False
+		
 		if not self.verificar_posicao_vazia(posicao):
 			print(f"A posição selecionada ({posicao}) já está ocupada.")
 			return False
+		
 		self.__posicoes[int(posicao)] = jogada
 		self.__jogadas_realizadas += 1
 		return True
 	
+	def __is_last_cell(self, casa: int) -> bool:
+		return casa == self.__LARGURA_TABULEIRO-1
+
 	def validar_simbolo(self, simbolo: str) -> bool:
 		return simbolo in self.__SIMBOLOS_PERMITIDOS
 		
@@ -85,7 +92,6 @@ class tabuleiro:
 			
 			if (linha.count(simbolo1) or coluna.count(simbolo1)) == self.__LARGURA_TABULEIRO: return simbolo1
 			if (linha.count(simbolo2) or coluna.count(simbolo2)) == self.__LARGURA_TABULEIRO: return simbolo2
-		
 
 tab = tabuleiro()
 
