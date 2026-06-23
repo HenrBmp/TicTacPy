@@ -1,5 +1,7 @@
 # Python Tic Tac Toe
 
+<img width="298" height="237" alt="inicio" src="https://github.com/user-attachments/assets/66f026cd-4210-4b5e-98a8-99234c20f9aa" />
+
 ## Objetivos
 
 Este jogo foi desenvolvido em uma atividade acadêmica com o objetivo de práticar Orientação a Objetos.
