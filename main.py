@@ -122,6 +122,8 @@ class tabuleiro:
                 return simbolo_o
 
 class jogador:				
+    __pontuacao = 0
+    
     def __init__(self, nome, simbolo):
         self.nome = nome
         self.simbolo = simbolo
@@ -129,10 +131,15 @@ class jogador:
     def __str__(self):
         return f"{self.nome} ({self.simbolo})"
 
+    def ganhou(self):
+        self.__pontuacao += 1
+
+    def get_pontuacao(self):
+        return self.__pontuacao
+
 class jogo:
     __tab: tabuleiro
     jogadores: dict[str, jogador] = {}
-    pontuacao: dict[jogador, int]
 
     def separador(self):
         print("------------------------")
@@ -201,7 +208,7 @@ class jogo:
             if not self.iniciar(): break
 
     def iniciar(self)-> bool:
-        """Retorna um booleano que indica se o jogador deseja jogaodr novamente."""
+        """Retorna um booleano que indica se o jogador deseja jogar novamente."""
         simbolo_atual = next(self.__iterador_simbolos)
         self.__tab.exibir()
         self.separador()
@@ -212,19 +219,30 @@ class jogo:
                 if self.__tab.tentar_jogada(posicao, simbolo_atual):
                     simbolo_atual = next(self.__iterador_simbolos)
                     break
-
-            vencedor = self.__tab.verificar_vitoria()
-            if vencedor:
-                print(f"{str(self.jogadores[vencedor])} ganhou!", )
-                break
-
+                
             self.__tab.exibir()
             self.separador()
+
+            simbolo_vencedor = self.__tab.verificar_vitoria()
+            if simbolo_vencedor:
+                vencedor = self.jogadores[simbolo_vencedor]
+                print(f"{str(vencedor)} ganhou!")
+                vencedor.ganhou()
+                break
+
         else:
             print("Empate")
+
+        print("Pontuação:")
+        for jogador_placar in self.jogadores.values():
+            print(f"{str(jogador_placar)}: {jogador_placar.get_pontuacao()} pontos")
             
         while True:
-            jogar_novamente = input("Deseja jogador novamente (s/n)? ").lower() or "n"
+            jogar_novamente: str
+            try:
+                jogar_novamente = input("Deseja jogador novamente (s/n)? ").lower()
+            except EOFError:
+                return False
             if jogar_novamente == "s":
                 self.__tab.resetar()
                 return True
